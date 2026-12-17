@@ -12,9 +12,10 @@ Repositório desenvolvido para o desafio prático da **DIO (Digital Innovation O
 2. [Conceitos Estudados](#-conceitos-estudados)
    - [Ransomware (Sequestro de Dados)](#-ransomware-sequestro-de-dados)
    - [Keylogger (Captura de Digitação)](#-keylogger-captura-de-digitação)
-3. [Vetores Comuns de Infecção](#-vetores-comuns-de-infecção)
-4. [Estratégias de Defesa, Prevenção e Mitigação](#-estratégias-de-defesa-prevenção-e-mitigação)
-5. [Estrutura do Repositório](#-estrutura-do-repositório)
+3. [Passo a Passo e Evidências dos Testes](#-passo-a-passo-e-evidências-dos-testes)
+4. [Vetores Comuns de Infecção](#-vetores-comuns-de-infecção)
+5. [Estratégias de Defesa, Prevenção e Mitigação](#-estratégias-de-defesa-prevenção-e-mitigação)
+6. [Estrutura do Repositório](#-estrutura-do-repositório)
 
 ---
 
@@ -43,9 +44,30 @@ O **Ransomware** é um tipo de malware que impede o acesso legítimo a arquivos 
 O **Keylogger** é um mecanismo de monitoramento que registra as teclas pressionadas pelo usuário, podendo capturar credenciais, mensagens e dados sensíveis.
 
 **Pontos críticos de risco:**
-- **Persistência e Execução Discreta:** execução em segundo plano sem interface visível para o usuário.
+- **Persistência e Execução Discreta:** execução em segundo plano sem interface visível para o usuário (como o uso da extensão `.pyw` no Windows).
 - **Armazenamento Local:** gravação temporária dos registros em arquivos de texto antes da coleta.
 - **Exfiltração:** tentativa de envio das informações coletadas para fora da máquina (ex.: via protocolos de rede ou e-mail).
+
+---
+
+## 🧪 Passo a Passo e Evidências dos Testes
+
+Todos os testes abaixo foram executados em ambiente local controlado, com entradas fictícias criadas exclusivamente para validar o comportamento e compreender como detectá-lo.
+
+### Etapa 1: Captura Local de Teclas em Arquivo `.txt`
+Inicialmente, foi testado o registro local das teclas digitadas no arquivo `log.txt`. Durante os testes, também foi observado o comportamento de teclas especiais (como setas de navegação e `Page Down`), que exigem tratamento específico para não gerar erro de tipo (`TypeError`) ao gravar no arquivo.
+
+![Captura local de teclas em log.txt](./images/capturando.png)
+
+### Etapa 2: Execução do Teste com Envio Automatizado
+Na segunda etapa, o script `keylogger_email.py` foi executado no terminal enquanto um texto fictício de teste (`"Keylogger teste envio por email"`) era digitado no editor, simulando o cenário em que dados digitados em outra janela são coletados em segundo plano.
+
+![Execução do teste de envio por e-mail](./images/keyloogerlogEmail.png)
+
+### Etapa 3: Validação do Recebimento (Simulação de Exfiltração)
+Por fim, verificou-se o recebimento da mensagem de teste na caixa de entrada configurada para o laboratório, evidenciando por que regras de **firewall de saída (egress filtering)** e monitoramento de conexões SMTP são essenciais para impedir vazamento de dados.
+
+![E-mail recebido com os dados de teste capturados](./images/emailKeylogger.png)
 
 ---
 
