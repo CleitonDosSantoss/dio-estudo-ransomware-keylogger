@@ -1,0 +1,3 @@
+
+[Key.left] [Key.left] [Key.left] [Key.left] Teste keylogger [Key.end] [Key.down] [Key.page_down] [Key.left]  ets   testesenha seS[Key.f2] wo  capturando
+
